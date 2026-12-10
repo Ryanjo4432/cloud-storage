@@ -1,6 +1,8 @@
 pub mod backend;
 pub mod catalog;
+pub mod config;
 pub mod error;
+pub mod lifecycle;
 pub mod store;
 pub mod types;
 

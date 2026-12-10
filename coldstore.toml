@@ -1,0 +1,14 @@
+# where buckets/tiers live on disk
+data_root = "./data"
+
+# rules are checked top to bottom, first matching prefix wins
+
+[[lifecycle]]
+prefix = "logs/"
+cold_after_days = 7
+archive_after_days = 30
+
+[[lifecycle]]
+prefix = ""
+cold_after_days = 30
+archive_after_days = 180

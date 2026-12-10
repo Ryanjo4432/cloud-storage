@@ -134,6 +134,10 @@ impl Store {
         self.catalog.buckets()
     }
 
+    pub fn catalog(&self) -> &Catalog {
+        &self.catalog
+    }
+
     pub fn catalog_mut(&mut self) -> &mut Catalog {
         &mut self.catalog
     }

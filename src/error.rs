@@ -18,6 +18,9 @@ pub enum StoreError {
     #[error("bad tier name `{0}`")]
     BadTier(String),
 
+    #[error("config error: {0}")]
+    Config(String),
+
     #[error(transparent)]
     Io(#[from] std::io::Error),
 
