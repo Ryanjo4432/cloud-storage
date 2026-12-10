@@ -74,6 +74,17 @@ impl Backend {
         Ok(())
     }
 
+    // copy bytes to another tier without touching the source (used by restore)
+    pub fn copy(&self, from: Tier, to: Tier, bucket: &str, key: &str) -> Result<()> {
+        let src = self.obj_path(from, bucket, key);
+        let dst = self.obj_path(to, bucket, key);
+        if let Some(parent) = dst.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::copy(&src, &dst)?;
+        Ok(())
+    }
+
     pub fn remove(&self, tier: Tier, bucket: &str, key: &str) -> Result<()> {
         let p = self.obj_path(tier, bucket, key);
         if p.exists() {
