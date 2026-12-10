@@ -1,0 +1,5 @@
+/target
+Cargo.lock
+# local data root used during testing
+/data
+*.swp
